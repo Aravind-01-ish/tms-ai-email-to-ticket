@@ -8,7 +8,8 @@ from django.utils import timezone as django_timezone
 from app.validators import match_customer, match_product
 from app.duplicate_detector import check_duplicate
 
-from .models import Ticket, TicketComment, ReviewQueue, AuditLog
+from .models import Customer, CustomerProduct, Product, Ticket, TicketComment, ReviewQueue, AuditLog
+from .followup_policy import FOLLOWUP_METHOD, FOLLOWUP_REASON, references
 from .ticket_service import create_ticket, update_ticket
 
 
@@ -36,9 +37,44 @@ def _set_review_status(review_id, status):
     )
 
 
+def _validate_followup(row, payload, email, ai, corrections, selected_ticket_id):
+    """Bind follow-up approval to the original sender and extracted product."""
+    if corrections.get("duplicate_resolution") != "UPDATE_EXISTING":
+        raise ValueError("Verify an existing ticket before approving a follow-up")
+    if set(corrections) != {"duplicate_resolution", "existing_ticket_id"}:
+        raise ValueError("Follow-up identity and message details cannot be overridden")
+    if (email.get("message_id") != row.message_id
+            or payload.get("duplicate_check", {}).get("method") != FOLLOWUP_METHOD):
+        raise ValueError("Inconsistent follow-up payload")
+    sender = email.get("sender_email")
+    if not sender or sender != ai.get("customer_email"):
+        raise ValueError("The original sender requires manual verification")
+    customers = Customer.objects.using("tms").filter(email__iexact=sender)
+    customer_ids = list(customers.values_list("customer_id", flat=True)[:2])
+    if len(customer_ids) != 1:
+        raise ValueError("A unique customer must be verified in TMS")
+    assigned = CustomerProduct.objects.using("tms").filter(
+        customer_id=customer_ids[0]
+    ).values_list("product_id", flat=True)
+    products = Product.objects.using("tms").filter(product_id__in=assigned)
+    name = (ai.get("product_name") or "").strip()
+    model = (ai.get("model") or "").strip()
+    if name:
+        products = products.filter(product_name__iexact=name)
+    if model:
+        products = products.filter(model__iexact=model)
+    product_ids = list(products.values_list("product_id", flat=True)[:2])
+    if not (name or model) or len(product_ids) != 1:
+        raise ValueError("A unique assigned product must be verified in TMS")
+    ids = references(email.get("subject"), email.get("body"))
+    if ids and selected_ticket_id not in ids:
+        raise ValueError("The chosen ticket conflicts with the email reference")
+    return customer_ids[0], product_ids[0]
+
+
 def approve_review(review_id, corrections=None):
     """
-    Approve a pending review and create a TMS ticket.
+    Resolve a pending review and verify its ticket or follow-up comment.
     """
 
     corrections = corrections or {}
@@ -154,6 +190,15 @@ def approve_review(review_id, corrections=None):
             if not message_id:
                 raise ValueError("Review message ID is missing")
 
+            evidence = payload.get("duplicate_check")
+            followup = row.reason == FOLLOWUP_REASON or (
+                isinstance(evidence, dict) and evidence.get("method") == FOLLOWUP_METHOD
+            )
+            if followup:
+                verified_ids = _validate_followup(
+                    row, payload, email, ai, corrections, selected_ticket_id
+                )
+
             # Recover safely if this email already created a ticket.
             existing_ticket = (
                 Ticket.objects.using("tms")
@@ -166,6 +211,17 @@ def approve_review(review_id, corrections=None):
                 .filter(message_id=message_id)
                 .first()
             )
+
+            if followup and existing_ticket:
+                raise ValueError("A ticket was already created for this follow-up")
+            if followup and existing_comment:
+                if existing_comment.ticket_id != selected_ticket_id:
+                    raise ValueError("Existing comment belongs to another ticket")
+                if not Ticket.objects.using("tms").select_for_update().filter(
+                    ticket_id=selected_ticket_id, customer_id=verified_ids[0],
+                    product_id=verified_ids[1], status__in=["OPEN", "IN_PROGRESS"],
+                ).exists():
+                    raise ValueError("Existing ticket requires manual verification")
 
             if existing_ticket and existing_comment:
                 raise ValueError(
@@ -235,6 +291,9 @@ def approve_review(review_id, corrections=None):
                     "Choose CREATE_NEW or UPDATE_EXISTING before approval"
                 )
 
+            if requires_resolution and set(corrections) - {"duplicate_resolution", "existing_ticket_id"}:
+                raise ValueError("Duplicate decisions cannot override the original message or identity")
+
             # Resolve customer.
             customer_email = corrections.get(
                 "customer_email",
@@ -272,6 +331,9 @@ def approve_review(review_id, corrections=None):
                     + str(product.get("reason"))
                 )
 
+            if followup and (customer["customer_id"], product["product_id"]) != verified_ids:
+                raise ValueError("Customer or product mapping changed during review")
+
             # Prepare ticket details.
             subject = corrections.get(
                 "subject",
@@ -302,6 +364,7 @@ def approve_review(review_id, corrections=None):
 
                 target = (
                     Ticket.objects.using("tms")
+                    .select_for_update()
                     .filter(
                         ticket_id=selected_ticket_id,
                         customer_id=customer["customer_id"],
@@ -319,6 +382,7 @@ def approve_review(review_id, corrections=None):
 
                 ticket = update_ticket(
                     ticket_id=target.ticket_id,
+                    customer_id=customer["customer_id"], product_id=product["product_id"],
                     comment=f"{subject}\n\n{description}",
                     message_id=message_id,
                     thread_id=email.get("thread_id"),
@@ -423,7 +487,7 @@ def approve_review(review_id, corrections=None):
 
         return {
             "status": "error",
-            "message": str(exc),
+            "message": str(exc) if type(exc) is ValueError else "Review failed. Check processing status.",
         }
 
 

@@ -1,0 +1,7 @@
+Django==6.1.4
+pydantic==2.13.4
+python-dotenv==1.2.2
+scikit-learn==1.10.0
+joblib==1.5.3
+requests==2.34.2
+streamlit==1.69.0

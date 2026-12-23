@@ -154,6 +154,12 @@ from unittest.mock import patch
 class WorkflowDecisionTests(SimpleTestCase):
 
     def setUp(self):
+        # No database in these decision-only tests. Integration tests use real transactions.
+        for stub in (patch("tickets.workflow.transaction"),
+                     patch("tickets.workflow.assert_processing_ownership"),
+                     patch("tickets.workflow.SEMANTIC_DUPLICATE_REVIEW_ENABLED", False)):
+            stub.start()
+            self.addCleanup(stub.stop)
         self.email = EmailInput(
             message_id="workflow-automated-test-001",
             thread_id="workflow-thread-001",
@@ -325,10 +331,11 @@ class WorkflowDecisionTests(SimpleTestCase):
             queue.assert_called_once()
 
     def test_updated_existing_ticket(self):
+        self.email.subject = "Service update TMS-1234ABCD"
         duplicate = {
             "status": "DUPLICATE",
             "reason": "Explicit ticket ID reference",
-            "ticket_id": "TMS-EXISTING001",
+            "ticket_id": "TMS-1234ABCD",
             "similarity": 1.0
         }
 
@@ -340,7 +347,7 @@ class WorkflowDecisionTests(SimpleTestCase):
              patch("tickets.workflow.match_product", return_value=self.product), \
              patch("tickets.workflow.check_duplicate", return_value=duplicate), \
              patch("tickets.workflow.update_ticket", return_value={
-                 "ticket_id": "TMS-EXISTING001",
+                 "ticket_id": "TMS-1234ABCD",
                  "status": "OPEN"
              }) as update, \
              patch("tickets.workflow.create_ticket") as create:
@@ -569,7 +576,7 @@ class StaleEmailRecoveryTests(SimpleTestCase):
 
     def test_existing_ticket_is_detected(self):
         result, ticket_qs, comment_qs = self._run_recovery_with_existing_record(
-            ticket={"ticket_id": "TMS-EXISTING001"}
+            ticket={"ticket_id": "TMS-1234ABCD"}
         )
 
         self.assertEqual(

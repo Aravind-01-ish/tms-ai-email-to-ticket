@@ -27,12 +27,49 @@ open tickets. A Streamlit dashboard lets reviewers inspect flagged messages.
 | `ALREADY_PROCESSED` | The same message ID has already completed processing. |
 | `PROCESSING` | Another worker has reserved this message. |
 
+## Follow-up protection
+
+When a message looks like an existing service request, a nontechnical classification
+can still lead to human review. A short general reply on a known open customer thread
+also goes to review. Reviewers verify the sender, product and active ticket before
+adding a comment. A protected follow-up cannot be approved as a new complaint.
+
+Technical messages with one matching active ticket reference may add a comment
+automatically. Matches based only on thread or text need a reviewer. The final ticket,
+comment or queue write and message completion share one database transaction.
+
+## Run isolated checks
+
+Use a dedicated environment with the dependencies in checks/test-requirements.txt.
+Those versions reproduce the isolated test environment. From the repository root, run
+
+```bash
+python -I -B checks/run.py
+```
+
+This uses temporary sources, in-memory SQLite, synthetic messages and simulated
+dashboard calls. It omits inference with the actual model files by default.
+To include the six offline model checks, use an environment with compatible
+scikit-learn, sentence-transformers and the approved MiniLM cache. Supply the absolute
+path to a trusted external ml_model folder containing both trained joblib artifacts.
+
+```bash
+python -I -B checks/run.py --trusted-model-dir "/path/to/trusted/ml_model"
+```
+
+Only use trusted artifacts because pickle deserialization can execute code.
+Keep runtime data and model files outside the repository.
+
 ## Scope and limitations
 
-This snapshot is for code review. The original workflow can miss a service follow-up when
-the classifier labels it a general query. The separate staging changes for follow-up review
-are outside this snapshot. Validate routing, reviewer access and data protection in a test
-environment before any company rollout.
+This branch is a staging candidate. The follow-up policy recognizes selected English
+phrases and local ticket IDs. It does not retrain the classifier. Synthetic tests do
+not establish accuracy on company email or concurrency under production load.
 
-See [Source guide](SOURCE_REVIEW.md) for the main modules, dependencies and the
-test data and model artifacts needed to run the application.
+The Django management dashboard requires an active account with tickets.view_ticket,
+tickets.view_customer and tickets.view_product. The separate Streamlit service still
+uses a shared token. Keep it isolated pending authentication, reviewer attribution
+and tenant access controls. Confirm the database constraints, email sender verification,
+external TMS contract, data retention and rollback plan before any rollout.
+
+See [Source guide](SOURCE_REVIEW.md) for modules and setup boundaries.

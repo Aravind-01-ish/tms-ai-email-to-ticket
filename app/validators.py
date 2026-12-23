@@ -8,18 +8,18 @@ def match_customer(email: str | None):
             "reason": "Customer email missing"
         }
 
-    customer = (
+    customers = list(
         Customer.objects.using("tms")
-        .filter(email__iexact=email)
-        .first()
+        .filter(email__iexact=email)[:2]
     )
 
-    if not customer:
+    if len(customers) != 1:
         return {
             "matched": False,
-            "reason": "Customer not found"
+            "reason": "A unique customer could not be identified"
         }
 
+    customer = customers[0]
     return {
         "matched": True,
         "customer_id": customer.customer_id,
@@ -59,6 +59,7 @@ def match_product(
     input_name = (product_name or "").strip().lower()
     input_model = (model or "").strip().lower()
 
+    matches = []
     for product in products:
         db_name = (product.product_name or "").strip().lower()
         db_model = (product.model or "").strip().lower()
@@ -75,12 +76,13 @@ def match_product(
             (input_name and input_name == db_name)
             or (input_model and input_model == db_model)
         ):
-            return {
-                "matched": True,
-                "product_id": product.product_id,
-                "product_name": product.product_name,
-                "model": product.model,
-            }
+            matches.append(product)
+            if len(matches) > 1:
+                return {"matched": False, "reason": "Multiple assigned products match"}
+    if matches:
+        item = matches[0]
+        return {"matched": True, "product_id": item.product_id,
+                "product_name": item.product_name, "model": item.model}
 
     return {
         "matched": False,

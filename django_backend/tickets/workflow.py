@@ -15,8 +15,11 @@ from app.config import (
     SEMANTIC_DUPLICATE_REVIEW_ENABLED,
 )
 
-from .models import AuditLog, ReviewQueue
-from .ticket_service import create_ticket, update_ticket
+from .followup_policy import (
+    FOLLOWUP_METHOD, FOLLOWUP_REASON, needs_followup_review, needs_manual_resolution,
+)
+from .models import AuditLog, ReviewQueue, Ticket
+from .ticket_service import TargetChanged, create_ticket, update_ticket
 from .processing_service import (
     reserve_message,
     assert_processing_ownership,
@@ -66,7 +69,7 @@ def _semantic_duplicate_fallback(
 
     except Exception:
 
-        logging.getLogger(__name__).exception(
+        logging.getLogger(__name__).error(
             "Semantic duplicate detection failed"
         )
 
@@ -134,9 +137,11 @@ def process_email(email: EmailInput) -> ProcessingResult:
     try:
         result = _process_email_reserved(email, token)
 
-        # Complete only if this worker still owns the email.
-        complete_message(email.message_id, token)
-
+        # Inference and candidate search finish before we hold the write lock.
+        with transaction.atomic(using="tms"):
+            assert_processing_ownership(email.message_id, token)
+            result = _persist_decision(email, result, token)
+            complete_message(email.message_id, token)
         return result
 
     except Exception:
@@ -150,6 +155,23 @@ def process_email(email: EmailInput) -> ProcessingResult:
         raise
 
 
+def _review_followup(email, ai, customer, product=None):
+    # Keep the original AI decision. A reviewer must verify the reference in TMS.
+    evidence = {
+        "status": "REVIEW",
+        "method": FOLLOWUP_METHOD,
+        "reason": FOLLOWUP_REASON,
+        "ticket_id": None,
+        "candidates": [],
+        "candidate_count": 0,
+    }
+    return ProcessingResult(
+        message_id=email.message_id, action="HUMAN_REVIEW", ai=ai,
+        customer_match=customer, product_match=product or {},
+        duplicate_check=evidence, review_reason=FOLLOWUP_REASON,
+    )
+
+
 def _process_email_reserved(
     email: EmailInput,
     token: str,
@@ -158,7 +180,7 @@ def _process_email_reserved(
     _audit(
         email.message_id,
         "EMAIL_RECEIVED",
-        f"subject={email.subject}",
+        "Message received",
         token,
     )
 
@@ -167,7 +189,7 @@ def _process_email_reserved(
     _audit(
         email.message_id,
         "AI_CLASSIFIED",
-        ai.model_dump_json(),
+        {"category": ai.category, "is_ticket": ai.is_ticket, "confidence": ai.confidence_score},
         token,
     )
 
@@ -178,11 +200,22 @@ def _process_email_reserved(
     _audit(
         email.message_id,
         "CUSTOMER_MATCHED",
-        customer,
+        {"matched": customer.get("matched")},
         token,
     )
 
+    followup = needs_followup_review(email.subject, email.body)
     if not ai.is_ticket:
+        # Even a short reply ("Any news?") can belong to a current incident.
+        if followup or (
+            ai.category == "GENERAL_QUERY" and email.thread_id and customer.get("matched")
+            and Ticket.objects.using("tms").filter(
+                customer_id=customer["customer_id"], thread_id=email.thread_id,
+                status__in=["OPEN", "IN_PROGRESS"],
+            ).exists()
+        ):
+            return _review_followup(email, ai, customer)
+
         return ProcessingResult(
             message_id=email.message_id,
             action="NO_TICKET",
@@ -194,13 +227,8 @@ def _process_email_reserved(
         )
 
     if not customer.get("matched"):
-        _queue_review(
-            email,
-            "Customer not identified",
-            ai,
-            token,
-        )
-
+        if followup:
+            return _review_followup(email, ai, customer)
         return ProcessingResult(
             message_id=email.message_id,
             action="HUMAN_REVIEW",
@@ -220,18 +248,13 @@ def _process_email_reserved(
     _audit(
         email.message_id,
         "PRODUCT_MATCHED",
-        product,
+        {"matched": product.get("matched")},
         token,
     )
 
     if not product.get("matched"):
-        _queue_review(
-            email,
-            "Product not identified or not assigned to customer",
-            ai,
-            token,
-        )
-
+        if followup:
+            return _review_followup(email, ai, customer, product)
         return ProcessingResult(
             message_id=email.message_id,
             action="HUMAN_REVIEW",
@@ -250,9 +273,8 @@ def _process_email_reserved(
         customer["customer_id"],
         product["product_id"],
         email.subject,
-        f"{email.body or ''} {ai.issue_description or ''}",
+        email.body,
     )
-
 
     duplicate = _semantic_duplicate_fallback(
         duplicate,
@@ -265,19 +287,14 @@ def _process_email_reserved(
     _audit(
         email.message_id,
         "DUPLICATE_CHECK",
-        duplicate,
+        {key: duplicate.get(key) for key in ("status", "method", "similarity")},
         token,
     )
 
-    if duplicate["status"] == "DUPLICATE":
-        result = update_ticket(
-            duplicate["ticket_id"],
-            f"Follow-up email {email.message_id}: {email.body or ''}",
-            message_id=email.message_id,
-            thread_id=email.thread_id,
-            processing_token=token,
-        )
+    if needs_manual_resolution(email.subject, email.body, duplicate):
+        return _review_followup(email, ai, customer, product)
 
+    if duplicate["status"] == "DUPLICATE":
         return ProcessingResult(
             message_id=email.message_id,
             action="UPDATED_EXISTING_TICKET",
@@ -285,18 +302,9 @@ def _process_email_reserved(
             customer_match=customer,
             product_match=product,
             duplicate_check=duplicate,
-            ticket=result,
         )
 
     if duplicate["status"] == "REVIEW":
-        _queue_review(
-            email,
-            "Possible duplicate ticket",
-            ai,
-            token,
-            duplicate=duplicate,
-        )
-
         return ProcessingResult(
             message_id=email.message_id,
             action="HUMAN_REVIEW",
@@ -314,34 +322,10 @@ def _process_email_reserved(
         token,
     )
 
+    if duplicate.get("status") != "NEW":
+        raise ValueError("Unexpected duplicate check result")
+
     if ai.confidence_score >= CONFIDENCE_AUTO_THRESHOLD:
-        payload = {
-            "source": "EMAIL",
-            "customer_id": customer["customer_id"],
-            "product_id": product["product_id"],
-            "site": ai.site,
-            "subject": email.subject,
-            "description": ai.issue_description,
-            "category": ai.issue_category or ai.category,
-            "priority": ai.priority,
-            "message_id": email.message_id,
-            "thread_id": email.thread_id,
-            "original_email_reference": email.message_id,
-            "ai_confidence_score": ai.confidence_score,
-        }
-
-        ticket = create_ticket(
-            payload,
-            processing_token=token,
-        )
-
-        _audit(
-            email.message_id,
-            "TICKET_CREATED",
-            ticket,
-            token,
-        )
-
         return ProcessingResult(
             message_id=email.message_id,
             action="AUTO_CREATED",
@@ -349,17 +333,9 @@ def _process_email_reserved(
             customer_match=customer,
             product_match=product,
             duplicate_check=duplicate,
-            ticket=ticket,
         )
 
     if ai.confidence_score >= CONFIDENCE_REVIEW_THRESHOLD:
-        _queue_review(
-            email,
-            "Confidence in Human Review range",
-            ai,
-            token,
-        )
-
         return ProcessingResult(
             message_id=email.message_id,
             action="HUMAN_REVIEW",
@@ -381,6 +357,60 @@ def _process_email_reserved(
             "Confidence below auto-create and review thresholds"
         ),
     )
+
+
+def _persist_decision(email, result, token):
+    """Apply the planned action in the same transaction as message completion."""
+    ai = result.ai
+    customer = result.customer_match
+    product = result.product_match
+    if result.action == "UPDATED_EXISTING_TICKET":
+        try:
+            result.ticket = update_ticket(
+                result.duplicate_check["ticket_id"],
+                f"Follow-up email {email.message_id}: {email.body or ''}",
+                message_id=email.message_id,
+                thread_id=email.thread_id,
+                processing_token=token,
+                customer_id=customer["customer_id"],
+                product_id=product["product_id"],
+            )
+        except TargetChanged:
+            result = _review_followup(email, ai, customer, product)
+    if result.action == "HUMAN_REVIEW":
+        evidence = result.duplicate_check
+        _queue_review(email, result.review_reason, ai, token,
+                      duplicate=evidence if evidence.get("status") == "REVIEW" else None)
+    elif result.action == "AUTO_CREATED":
+        payload = {
+            "source": "EMAIL",
+            "customer_id": customer["customer_id"],
+            "product_id": product["product_id"],
+            "site": ai.site,
+            "subject": email.subject,
+            "description": ai.issue_description,
+            "category": ai.issue_category or ai.category,
+            "priority": ai.priority,
+            "message_id": email.message_id,
+            "thread_id": email.thread_id,
+            "original_email_reference": email.message_id,
+            "ai_confidence_score": ai.confidence_score,
+        }
+
+        result.ticket = create_ticket(
+            payload,
+            processing_token=token,
+        )
+
+        _audit(
+            email.message_id,
+            "TICKET_CREATED",
+            result.ticket,
+            token,
+        )
+
+    _audit(email.message_id, "EMAIL_DECISION", result.action, token)
+    return result
 
 
 def _queue_review(email, reason, ai, token, duplicate=None):

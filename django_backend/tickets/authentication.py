@@ -24,7 +24,7 @@ def require_api_token(setting_name):
             )
 
             # Fail closed if the server token is not configured.
-            if not expected_token:
+            if not isinstance(expected_token, str) or not expected_token.strip() or not expected_token.isascii():
                 return JsonResponse(
                     {
                         "status": "error",
@@ -45,6 +45,7 @@ def require_api_token(setting_name):
                 scheme.lower() != "bearer"
                 or not separator
                 or not supplied_token
+                or not supplied_token.isascii()
                 or not hmac.compare_digest(
                     supplied_token,
                     expected_token

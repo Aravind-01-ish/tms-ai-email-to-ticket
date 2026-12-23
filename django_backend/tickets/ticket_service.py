@@ -4,8 +4,12 @@ from datetime import datetime, timezone
 
 from django.db import IntegrityError, transaction
 
-from .models import Ticket, TicketComment
+from .models import CustomerProduct, Ticket, TicketComment
 from .processing_service import assert_processing_ownership
+
+
+class TargetChanged(ValueError):
+    """The proposed ticket is no longer an eligible target."""
 
 
 def create_ticket(
@@ -96,6 +100,7 @@ def update_ticket(
     message_id: str = None,
     thread_id: str = None,
     processing_token: str = None,
+    *, customer_id: str, product_id: str,
 ) -> dict:
     """
     Add a follow-up comment without duplicating the same email.
@@ -106,9 +111,13 @@ def update_ticket(
 
     with transaction.atomic(using="tms"):
 
-        ticket = Ticket.objects.using("tms").get(
-            ticket_id=ticket_id
-        )
+        ticket = Ticket.objects.using("tms").select_for_update().filter(
+            ticket_id=ticket_id, customer_id=customer_id, product_id=product_id,
+            status__in=["OPEN", "IN_PROGRESS"],
+        ).first()
+        if ticket is None or not CustomerProduct.objects.using("tms").select_for_update().filter(
+                customer_id=customer_id, product_id=product_id).exists():
+            raise TargetChanged("Ticket requires verification")
 
         # Check whether this email already has a comment.
         if message_id:
@@ -119,6 +128,8 @@ def update_ticket(
             )
 
             if existing_comment:
+                if existing_comment.ticket_id != ticket_id:
+                    raise ValueError("Email already belongs to a different ticket")
                 return {
                     "ticket_id": ticket.ticket_id,
                     "status": ticket.status,
@@ -154,6 +165,8 @@ def update_ticket(
                 )
 
                 if existing_comment:
+                    if existing_comment.ticket_id != ticket_id:
+                        raise ValueError("Email already belongs to a different ticket")
                     return {
                         "ticket_id": ticket.ticket_id,
                         "status": ticket.status,

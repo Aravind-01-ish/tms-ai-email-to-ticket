@@ -5,6 +5,9 @@ import logging
 from pathlib import Path
 
 from django.http import JsonResponse
+from django.db.models import Case, F, TextField, Value, When
+from django.views.decorators.cache import never_cache
+from pydantic import ValidationError
 from django.views.decorators.csrf import csrf_exempt
 
 from app.models import EmailInput
@@ -74,27 +77,31 @@ def process_email_view(request):
                 "missing_fields": missing_fields
             }, status=400)
 
-        email = EmailInput(
-            message_id=email_data.get("message_id", ""),
-            thread_id=email_data.get("thread_id", ""),
-            sender_email=email_data.get("sender_email", ""),
-            sender_name=email_data.get("sender_name", ""),
-            subject=email_data.get("subject", ""),
-            body=email_data.get("body", ""),
-            received_at=email_data.get("received_at", ""),
-            attachment_metadata=email_data.get("attachment_metadata", [])
-        )
+        try:
+            email = EmailInput(
+                message_id=email_data.get("message_id", ""),
+                thread_id=email_data.get("thread_id", ""),
+                sender_email=email_data.get("sender_email", ""),
+                sender_name=email_data.get("sender_name", ""),
+                subject=email_data.get("subject", ""),
+                body=email_data.get("body", ""),
+                received_at=email_data.get("received_at", ""),
+                attachment_metadata=email_data.get("attachment_metadata", [])
+            )
+
+        except ValidationError:
+            return JsonResponse({"status": "error", "message": "Invalid email fields"}, status=400)
 
         result = process_email(email)
         return JsonResponse(result.model_dump())
 
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse(
             {"status": "error", "message": "Invalid JSON data"},
             status=400
         )
     except Exception:
-        logger.exception("Error while processing incoming email")
+        logger.error("Email processing failed")
         return JsonResponse(
             {"status": "error", "message": "An internal server error occurred"},
             status=500
@@ -193,7 +200,7 @@ def save_csv_row(request):
             "message": "Data saved to CSV successfully"
         })
 
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse(
             {"status": "error", "message": "Invalid JSON data"},
             status=400
@@ -208,6 +215,7 @@ def save_csv_row(request):
 
 
 @require_api_token("REVIEW_API_TOKEN")
+@never_cache
 def review_queue(request):
     if request.method != "GET":
         return JsonResponse(
@@ -223,13 +231,19 @@ def review_queue(request):
                 "id",
                 "message_id",
                 "reason",
-                "payload",
                 "status",
-                "created_at"
+                "created_at",
+                visible_payload=Case(
+                    When(status="PENDING", then=F("payload")),
+                    default=Value(None), output_field=TextField(),
+                ),
             )
         )
 
-        return JsonResponse(list(rows), safe=False)
+        result = list(rows)
+        for row in result:
+            row["payload"] = row.pop("visible_payload")
+        return JsonResponse(result, safe=False)
 
     except Exception:
         logger.exception("Error while retrieving review queue")
@@ -304,7 +318,7 @@ def _review_action(request, action_function, action_name):
 
         return JsonResponse(result, status=status_code)
 
-    except json.JSONDecodeError:
+    except (json.JSONDecodeError, UnicodeDecodeError):
         return JsonResponse(
             {"status": "error", "message": "Invalid JSON data"},
             status=400
@@ -335,15 +349,17 @@ def review_ignore(request):
     return _review_action(request, ignore_review, "ignore")
 
 
-from django.shortcuts import render
-
-
+@never_cache
 def management_dashboard(request):
     """
     Read-only TMS management dashboard.
     All queries explicitly use the existing TMS database.
     """
 
+    user = getattr(request, "user", None)
+    if not (user and user.is_authenticated and user.is_active and all(
+            user.has_perm("tickets.view_" + kind) for kind in ("ticket", "customer", "product"))):
+        return JsonResponse({"status": "error", "message": "Dashboard access denied"}, status=403)
     try:
         total_tickets = Ticket.objects.using("tms").count()
         open_tickets = Ticket.objects.using("tms").filter(

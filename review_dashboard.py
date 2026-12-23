@@ -119,9 +119,9 @@ for row in pending:
 
         st.markdown("### 📧 Email Details")
 
-        st.write("**Message ID:**", row.get("message_id", "Unknown"))
-        st.write("**Sender:**", email.get("sender_email", "Unknown"))
-        st.write("**Subject:**", email.get("subject", "No subject"))
+        st.text(f"Message ID: {row.get('message_id', 'Unknown')}")
+        st.text(f"Sender: {email.get('sender_email', 'Unknown')}")
+        st.text(f"Subject: {email.get('subject', 'No subject')}")
         st.text_area(
             "Email Body",
             value=email.get("body", "No email body"),
@@ -137,6 +137,73 @@ for row in pending:
 
         if not isinstance(duplicate, dict):
             duplicate = {}
+
+        if (duplicate.get("method") == "FOLLOWUP_REVIEW"
+                or row.get("reason") == "Potential service follow-up requires verification"):
+            st.markdown("### Verify service follow-up")
+            st.info(
+                "Check the sender, product and open ticket in TMS. "
+                "Leave this pending if the correct ticket is unclear. "
+                "Approval adds the email as a comment."
+            )
+            if not WRITE_ENABLED:
+                st.info("Reviewer actions are disabled in read-only mode.")
+                continue
+            review_id = row.get("id")
+            if type(review_id) is not int or review_id <= 0:
+                st.error("Invalid review ID.")
+                continue
+            choice = st.radio(
+                "Resolve follow-up",
+                ["Add to verified ticket", "Reject as unrelated"],
+                index=None, key=f"followup_action_{review_id}",
+            )
+            if not choice:
+                continue
+            approving = choice == "Add to verified ticket"
+            if approving:
+                value = st.text_input(
+                    "Verified existing ticket ID", key=f"followup_ticket_{review_id}"
+                ).strip().upper()
+                endpoint = "review-approve"
+                submission = {"review_id": review_id, "corrections": {
+                    "duplicate_resolution": "UPDATE_EXISTING",
+                    "existing_ticket_id": value,
+                }}
+            else:
+                value = st.text_input(
+                    "Reason for rejection", key=f"followup_reason_{review_id}"
+                ).strip()
+                endpoint = "review-reject"
+                submission = {"review_id": review_id, "reason": value}
+            if not value:
+                continue
+            # Changing the decision or target resets the confirmation.
+            confirmed = st.checkbox(
+                "I verified the sender, product and ticket in TMS."
+                if approving else "I verified this is unrelated to a service request.",
+                key=f"followup_verified_{review_id}_{endpoint}_{value}",
+            )
+            if st.button("Submit follow-up decision", disabled=not confirmed,
+                         key=f"followup_submit_{review_id}") and confirmed:
+                try:
+                    response = requests.post(
+                        f"{API}/{endpoint}", headers=headers, json=submission, timeout=30
+                    )
+                    result = response.json()
+                    if response.ok and isinstance(result, dict) and result.get("status") == "success":
+                        st.session_state["review_notice"] = (
+                            f"Review #{review_id} approved for {value}."
+                            if approving else f"Review #{review_id} rejected."
+                        )
+                        st.rerun()
+                    else:
+                        st.error("Decision could not be confirmed. Check the ticket and refresh the queue.")
+                        if isinstance(result, dict) and response.status_code == 400:
+                            st.text(result.get("message", "Check the customer and product mapping."))
+                except (requests.RequestException, ValueError):
+                    st.error("Result unknown. Refresh the queue before retrying.")
+            continue
 
         is_duplicate_review = (
             duplicate.get("status") == "REVIEW"
@@ -209,7 +276,7 @@ for row in pending:
             st.dataframe(
                 display_rows,
                 hide_index=True,
-                use_container_width=True
+                width="stretch"
             )
 
             st.caption(
@@ -276,7 +343,7 @@ for row in pending:
 
         confirmed = st.checkbox(
             "I have verified the complaint and confirmed this decision.",
-            key=f"confirm_{review_id}"
+            key=f"confirm_{review_id}_{decision}_{selected_ticket}"
         )
 
         ready = (

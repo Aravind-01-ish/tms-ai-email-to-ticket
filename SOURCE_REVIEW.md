@@ -9,6 +9,7 @@ The Streamlit dashboard supports human review. The email connector runs separate
 | File | Purpose |
 | --- | --- |
 | django_backend/tickets/workflow.py | Coordinates routing, duplicate checks and review decisions |
+| django_backend/tickets/followup_policy.py | Recognizes service follow-ups and protects ambiguous references |
 | app/ai_analyzer.py | Loads local classifier and vectorizer, predicts the category and extracts fields |
 | app/duplicate_detector.py | Checks ticket reference, thread and text similarity |
 | app/semantic_duplicate_detector.py | Suggests related tickets for human review when enabled |
@@ -29,7 +30,7 @@ artifact store, or train locally on authorized data. Never load unknown pickle f
 Use a disposable TMS schema with synthetic data. Django models marked managed=False require
 separately provisioned tables and database constraints. Review the configuration before
 running Django checks or tests. The live database, secrets, mail connector, datasets,
-backups, model binaries and separate Phase 1 staging copy are excluded.
+backups and model binaries are excluded.
 
 ## Status
 
