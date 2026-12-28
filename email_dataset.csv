@@ -1,0 +1,846 @@
+email,category
+Device X is not working since this morning and needs urgent technical support,TECHNICAL_ISSUE
+Our machine stopped working suddenly and we need a technician,TECHNICAL_ISSUE
+Device DX100 is showing an error and cannot be started,TECHNICAL_ISSUE
+The machine is making unusual noise and is not operating properly,TECHNICAL_ISSUE
+Our Device X has stopped responding after installation,TECHNICAL_ISSUE
+The equipment is not powering on and requires immediate service,TECHNICAL_ISSUE
+We are facing a technical problem with our machine at the Hyderabad site,TECHNICAL_ISSUE
+The device is showing an error message and needs repair,TECHNICAL_ISSUE
+Our product stopped working yesterday and we need technical assistance,TECHNICAL_ISSUE
+Please arrange a technician because our machine is malfunctioning,TECHNICAL_ISSUE
+I would like to know the price of Device X,SALES_QUERY
+Please send us your product catalogue and pricing details,SALES_QUERY
+We are interested in purchasing your industrial equipment,SALES_QUERY
+Can you provide a quotation for Device X Pro,SALES_QUERY
+Please share the available products and their specifications,SALES_QUERY
+We would like information about your new products,SALES_QUERY
+Can you tell us the price and delivery time for your products,SALES_QUERY
+We are planning to purchase a new machine and need a quotation,SALES_QUERY
+Please provide pricing information for your equipment,SALES_QUERY
+I want to know which products are currently available for purchase,SALES_QUERY
+I have not received my invoice for the recent purchase,BILLING_QUERY
+Please send me a copy of our latest invoice,BILLING_QUERY
+There is an issue with the amount shown on our invoice,BILLING_QUERY
+Please clarify the billing amount for our order,BILLING_QUERY
+We need a duplicate copy of the invoice,BILLING_QUERY
+I have a question regarding our recent bill,BILLING_QUERY
+The invoice amount appears to be incorrect,BILLING_QUERY
+Please explain the charges included in our invoice,BILLING_QUERY
+We have not received the billing statement for this month,BILLING_QUERY
+Please help us resolve an issue with our payment and invoice,BILLING_QUERY
+Thank you for your support and assistance,GENERAL_QUERY
+I would like to update my contact information,GENERAL_QUERY
+Please let me know your support working hours,GENERAL_QUERY
+How can I contact your customer support team,GENERAL_QUERY
+Please provide information about your support process,GENERAL_QUERY
+I would like to update the registered company details,GENERAL_QUERY
+Can you tell me how to submit a support request,GENERAL_QUERY
+Please confirm that you received my previous email,GENERAL_QUERY
+I need general information about your customer service,GENERAL_QUERY
+Please let me know the procedure for contacting support,GENERAL_QUERY
+Our Device X is not turning on and needs technical support,TECHNICAL_ISSUE
+The machine has stopped working and we need immediate assistance,TECHNICAL_ISSUE
+Device X is displaying an error and cannot be used,TECHNICAL_ISSUE
+Our equipment is not functioning properly since yesterday,TECHNICAL_ISSUE
+The device suddenly stopped working during operation,TECHNICAL_ISSUE
+Please send a technician to check our machine,TECHNICAL_ISSUE
+The machine is showing a system error,TECHNICAL_ISSUE
+Device X is not responding to commands,TECHNICAL_ISSUE
+Our equipment has stopped operating at the customer site,TECHNICAL_ISSUE
+The machine is malfunctioning and requires service,TECHNICAL_ISSUE
+Device X is giving an error whenever we try to start it,TECHNICAL_ISSUE
+The equipment is not powering up,TECHNICAL_ISSUE
+We are facing a technical issue with our Device X,TECHNICAL_ISSUE
+Our machine stopped working after a power interruption,TECHNICAL_ISSUE
+The device is not operating as expected,TECHNICAL_ISSUE
+Please arrange technical support for our equipment,TECHNICAL_ISSUE
+The machine is making a strange sound while operating,TECHNICAL_ISSUE
+Device X is frequently shutting down,TECHNICAL_ISSUE
+Our equipment is showing an unexpected error message,TECHNICAL_ISSUE
+The machine cannot complete its operation,TECHNICAL_ISSUE
+We need urgent service because our equipment is down,TECHNICAL_ISSUE
+Device X has become unresponsive,TECHNICAL_ISSUE
+Our machine is not starting even after restarting it,TECHNICAL_ISSUE
+The product is malfunctioning at our site,TECHNICAL_ISSUE
+Please help us troubleshoot our Device X,TECHNICAL_ISSUE
+Our equipment stopped functioning this morning,TECHNICAL_ISSUE
+The device is showing a fault condition,TECHNICAL_ISSUE
+We require a technician for our machine,TECHNICAL_ISSUE
+Device X is experiencing repeated failures,TECHNICAL_ISSUE
+The machine is not responding and needs repair,TECHNICAL_ISSUE
+Our product has a technical fault,TECHNICAL_ISSUE
+The equipment suddenly went offline,TECHNICAL_ISSUE
+Device X cannot be started at the moment,TECHNICAL_ISSUE
+Our machine is experiencing operational problems,TECHNICAL_ISSUE
+Please provide technical assistance for our device,TECHNICAL_ISSUE
+The equipment is failing during operation,TECHNICAL_ISSUE
+Our device is giving repeated error messages,TECHNICAL_ISSUE
+The machine needs immediate technical inspection,TECHNICAL_ISSUE
+Device X has stopped responding since last night,TECHNICAL_ISSUE
+We need support because our equipment is not working,TECHNICAL_ISSUE
+Please provide the price of Device X,SALES_QUERY
+We would like a quotation for your equipment,SALES_QUERY
+Can you send us the price list for your products,SALES_QUERY
+We are interested in purchasing Device X,SALES_QUERY
+Please share a quotation for Device X Pro,SALES_QUERY
+What is the cost of your industrial machines,SALES_QUERY
+Can you provide product pricing information,SALES_QUERY
+We would like to buy a new machine,SALES_QUERY
+Please send your latest product catalogue,SALES_QUERY
+We need pricing details for Device X,SALES_QUERY
+Can you provide the specifications and price of your products,SALES_QUERY
+We are planning to purchase your equipment,SALES_QUERY
+Please provide a quote for our requirement,SALES_QUERY
+What products do you currently have available,SALES_QUERY
+Can you share your latest product brochure,SALES_QUERY
+We need information about purchasing Device X Pro,SALES_QUERY
+Please let us know the cost of Device X Pro,SALES_QUERY
+Can you send us your current price list,SALES_QUERY
+We are looking for a new industrial machine,SALES_QUERY
+Please provide a commercial quotation,SALES_QUERY
+What is the delivery time for a new Device X,SALES_QUERY
+We would like to know your available products,SALES_QUERY
+Please share pricing for your machines,SALES_QUERY
+Can you provide a quotation for our company,SALES_QUERY
+We are interested in your latest equipment,SALES_QUERY
+Please send details of products available for purchase,SALES_QUERY
+What are the prices of your current products,SALES_QUERY
+We want to purchase Device X Pro,SALES_QUERY
+Please provide product availability and pricing,SALES_QUERY
+Can you share the quotation for Device X,SALES_QUERY
+We need a quote before placing our order,SALES_QUERY
+Please provide commercial details for your product,SALES_QUERY
+I would like to know the price of your machine,SALES_QUERY
+Can you send information about your products and prices,SALES_QUERY
+We are evaluating your equipment for purchase,SALES_QUERY
+Please provide a quotation and delivery information,SALES_QUERY
+We need pricing information for our new project,SALES_QUERY
+Can you tell us which machines are available,SALES_QUERY
+Please send the product catalogue and quotation,SALES_QUERY
+We are interested in buying your equipment,SALES_QUERY
+Please send our latest invoice,BILLING_QUERY
+We have a problem with our invoice,BILLING_QUERY
+The invoice amount is incorrect,BILLING_QUERY
+Please explain the charges on our bill,BILLING_QUERY
+We have not received this month's invoice,BILLING_QUERY
+Can you send a copy of our invoice,BILLING_QUERY
+There is an incorrect charge on our bill,BILLING_QUERY
+Please clarify the amount mentioned in the invoice,BILLING_QUERY
+We need a duplicate invoice for our records,BILLING_QUERY
+Our billing statement has not arrived,BILLING_QUERY
+The amount charged on our invoice seems wrong,BILLING_QUERY
+Please check the billing amount for our order,BILLING_QUERY
+We have a question about our recent invoice,BILLING_QUERY
+Can you provide our billing statement,BILLING_QUERY
+The invoice contains an unexpected charge,BILLING_QUERY
+Please help us correct our invoice,BILLING_QUERY
+We need clarification regarding our payment,BILLING_QUERY
+Our latest bill appears to be incorrect,BILLING_QUERY
+Please send the invoice for our recent purchase,BILLING_QUERY
+We have not received the billing document,BILLING_QUERY
+Can you explain the charges on our invoice,BILLING_QUERY
+There is a discrepancy in our invoice,BILLING_QUERY
+Please verify the amount billed to us,BILLING_QUERY
+We need help with an invoice issue,BILLING_QUERY
+The payment amount does not match our invoice,BILLING_QUERY
+Please provide a copy of the latest bill,BILLING_QUERY
+Our invoice has the wrong amount,BILLING_QUERY
+Can you check our billing details,BILLING_QUERY
+We need the invoice for last month's order,BILLING_QUERY
+Please clarify this billing transaction,BILLING_QUERY
+The charges on our bill are not correct,BILLING_QUERY
+We have not received our monthly billing statement,BILLING_QUERY
+Please help resolve an invoice discrepancy,BILLING_QUERY
+Can you resend our invoice,BILLING_QUERY
+We have a billing question regarding our order,BILLING_QUERY
+The invoice does not reflect the agreed amount,BILLING_QUERY
+Please check the charges on our recent bill,BILLING_QUERY
+We need clarification about our payment and invoice,BILLING_QUERY
+Our billing statement appears to be missing,BILLING_QUERY
+Please provide details of the amount billed,BILLING_QUERY
+Please tell me your customer support hours,GENERAL_QUERY
+How can I contact your support team,GENERAL_QUERY
+Please explain your support process,GENERAL_QUERY
+What are your customer service working hours,GENERAL_QUERY
+How can I submit a support request,GENERAL_QUERY
+Please confirm that you received my email,GENERAL_QUERY
+I need information about your customer service,GENERAL_QUERY
+Can you tell me how to contact support,GENERAL_QUERY
+Please provide information about your support procedure,GENERAL_QUERY
+How do I raise a support request,GENERAL_QUERY
+Please tell us your support timings,GENERAL_QUERY
+I would like to know your customer service process,GENERAL_QUERY
+How can I reach your customer support,GENERAL_QUERY
+Please provide your support contact information,GENERAL_QUERY
+Can you explain how your support system works,GENERAL_QUERY
+I need general information about your services,GENERAL_QUERY
+Please confirm receipt of our previous message,GENERAL_QUERY
+How can I update my company information,GENERAL_QUERY
+I want to update my registered contact details,GENERAL_QUERY
+Please tell me the procedure for contacting support,GENERAL_QUERY
+What is the process for raising a request,GENERAL_QUERY
+Can you provide information about your service process,GENERAL_QUERY
+I would like to know your support availability,GENERAL_QUERY
+Please tell me how to get in touch with your team,GENERAL_QUERY
+Can you provide general information about your company,GENERAL_QUERY
+How can I update my registered email address,GENERAL_QUERY
+Please explain the process for contacting customer service,GENERAL_QUERY
+I need information about your customer support,GENERAL_QUERY
+Can you tell me your working hours,GENERAL_QUERY
+Please provide your customer service timings,GENERAL_QUERY
+How do I contact your service department,GENERAL_QUERY
+Please explain the procedure for submitting a request,GENERAL_QUERY
+I would like to change my contact details,GENERAL_QUERY
+Can you confirm whether my previous email was received,GENERAL_QUERY
+Please provide details about your support procedure,GENERAL_QUERY
+How can I communicate with your support team,GENERAL_QUERY
+I need general assistance regarding your services,GENERAL_QUERY
+Please tell me how your customer support works,GENERAL_QUERY
+Can you provide information about your service team,GENERAL_QUERY
+What is the procedure to contact your support team,GENERAL_QUERY
+"Subject: Device X not working
+Our Device X DX100 installed at Gurgaon office is not working since morning. Please arrange technical support urgently.",TECHNICAL_ISSUE
+"Subject: Machine stopped working
+The Machine M MM300 at our Hyderabad site has suddenly stopped working. Our team is unable to operate the equipment. Please send a technician.",TECHNICAL_ISSUE
+"Subject: Device X error
+We are getting an error on our Device X DX100. The device is not starting even after restarting it. Please provide technical assistance.",TECHNICAL_ISSUE
+"Subject: Urgent technical support required
+Our Device X installed at the Gurgaon location has stopped responding. This is affecting our operations. Please arrange a technician immediately.",TECHNICAL_ISSUE
+"Subject: Equipment malfunction
+The Machine M MM300 is showing an error and cannot complete its operation. Kindly arrange a service visit to inspect the equipment.",TECHNICAL_ISSUE
+"Subject: Device not starting
+Device X DX100 at our site is not powering on since this morning. We have tried restarting the equipment but the problem continues. Please provide support.",TECHNICAL_ISSUE
+"Subject: Technical problem with machine
+Our Machine M MM300 installed in Hyderabad is making unusual noise and is not operating correctly. Please arrange technical support.",TECHNICAL_ISSUE
+"Subject: Device X failure
+The Device X DX100 has suddenly stopped working at our Gurgaon office. We need immediate technical assistance to resolve the issue.",TECHNICAL_ISSUE
+"Subject: Product error
+Our Device X is displaying an error message whenever we try to start it. Please arrange a technician to check the equipment.",TECHNICAL_ISSUE
+"Subject: Machine down
+The machine at our Hyderabad facility is currently down and our operations are affected. Please arrange support as soon as possible.",TECHNICAL_ISSUE
+"Subject: Request for quotation
+We are interested in purchasing Device X Pro. Please send us the current price and a commercial quotation.",SALES_QUERY
+"Subject: Product pricing
+Please share the latest pricing details for Device X and Device X Pro. We are evaluating the products for a new project.",SALES_QUERY
+"Subject: Product enquiry
+We would like to purchase industrial equipment from your company. Please send your product catalogue and pricing information.",SALES_QUERY
+"Subject: Quotation required
+Please provide a quotation for Device X Pro along with the expected delivery time and available specifications.",SALES_QUERY
+"Subject: New equipment purchase
+Our company is planning to purchase a new machine. Please provide information about available products and their prices.",SALES_QUERY
+"Subject: Invoice not received
+We have not received the invoice for our recent purchase. Please send us a copy of the invoice at the earliest.",BILLING_QUERY
+"Subject: Incorrect invoice amount
+The amount mentioned in our latest invoice does not match the agreed charges. Please check the invoice and clarify the difference.",BILLING_QUERY
+"Subject: Billing clarification
+Please clarify the charges included in our recent bill. We need the billing details for our records.",BILLING_QUERY
+"Subject: Duplicate invoice required
+We need a duplicate copy of the invoice for our recent order. Please send the document to us.",BILLING_QUERY
+"Subject: Payment and invoice issue
+We have a question regarding the payment amount and invoice generated for our recent purchase. Please help us resolve this billing issue.",BILLING_QUERY
+"Subject: Support working hours
+Please let me know the working hours of your customer support team so that we can contact you when required.",GENERAL_QUERY
+"Subject: Contact support
+Could you please provide the procedure for contacting your customer support team?",GENERAL_QUERY
+"Subject: Support process
+I would like to understand your support process and how customers can submit service requests.",GENERAL_QUERY
+"Subject: Update contact details
+We would like to update the registered contact information for our company. Please let us know the procedure.",GENERAL_QUERY
+"Subject: Email confirmation
+Please confirm whether you have received our previous email. We are waiting for confirmation from your team.",GENERAL_QUERY
+Our Device X is not starting and the screen remains blank. Please send support.,TECHNICAL_ISSUE
+Machine M stopped working during operation. We need a technician urgently.,TECHNICAL_ISSUE
+The Device X Pro is showing an error and cannot be used.,TECHNICAL_ISSUE
+Our machine has suddenly stopped and production is affected. Please arrange service.,TECHNICAL_ISSUE
+Device X is making unusual noise and is not functioning properly.,TECHNICAL_ISSUE
+The machine is not powering on since this morning. Please provide technical assistance.,TECHNICAL_ISSUE
+We are facing a technical problem with Device X Pro. It keeps shutting down.,TECHNICAL_ISSUE
+Machine M is giving an error while starting. Please send an engineer.,TECHNICAL_ISSUE
+The equipment stopped responding during operation. We need immediate technical support.,TECHNICAL_ISSUE
+Device X is malfunctioning and our team cannot use it.,TECHNICAL_ISSUE
+Our machine is showing a fault message and has stopped working.,TECHNICAL_ISSUE
+Device X Pro suddenly went offline. Please check the issue.,TECHNICAL_ISSUE
+Machine M is not operating correctly after the restart.,TECHNICAL_ISSUE
+The device is not working properly and requires technical inspection.,TECHNICAL_ISSUE
+We urgently need support because the machine has stopped functioning.,TECHNICAL_ISSUE
+Please send us a quotation for Device X.,SALES_QUERY
+We are interested in purchasing Device X Pro. Please share the price.,SALES_QUERY
+Can you provide pricing details for Machine M?,SALES_QUERY
+Please share a quotation for five units of Device X.,SALES_QUERY
+We would like to know the cost and availability of Device X Pro.,SALES_QUERY
+Please send product pricing and commercial details.,SALES_QUERY
+We are planning to purchase a new machine. Please share available models.,SALES_QUERY
+Can you provide a quotation for Device X Pro with delivery charges?,SALES_QUERY
+Please let us know the current price of Machine M.,SALES_QUERY
+We need a commercial proposal for Device X.,SALES_QUERY
+Kindly share your latest quotation for the required equipment.,SALES_QUERY
+What is the price of Device X and how soon can it be delivered?,SALES_QUERY
+Please provide a sales quotation for three machines.,SALES_QUERY
+We are interested in buying your equipment. Please share pricing information.,SALES_QUERY
+Can you send us the product catalogue and quotation?,SALES_QUERY
+We have not received the invoice for our recent purchase.,BILLING_QUERY
+Please send us a copy of the invoice.,BILLING_QUERY
+There is an issue with the amount mentioned on our invoice.,BILLING_QUERY
+Our payment has been completed but the invoice is still pending.,BILLING_QUERY
+Please confirm whether our payment has been received.,BILLING_QUERY
+We need clarification regarding the invoice amount.,BILLING_QUERY
+The invoice contains an incorrect billing amount. Please check.,BILLING_QUERY
+Please share the payment receipt for our order.,BILLING_QUERY
+Our accounts team has not received the billing document.,BILLING_QUERY
+Can you confirm the outstanding amount on our account?,BILLING_QUERY
+We believe we were charged twice for the same order.,BILLING_QUERY
+Please provide the invoice for the equipment supplied last month.,BILLING_QUERY
+The payment status has not been updated in our account.,BILLING_QUERY
+Kindly check the billing details and send us the corrected invoice.,BILLING_QUERY
+We need a copy of the receipt for our records.,BILLING_QUERY
+Please let us know your customer support working hours.,GENERAL_QUERY
+What are your support contact details?,GENERAL_QUERY
+Can you explain how we can contact your service team?,GENERAL_QUERY
+Please share information about your company.,GENERAL_QUERY
+We would like to know more about your services.,GENERAL_QUERY
+What is the procedure for contacting technical support?,GENERAL_QUERY
+Please provide your office working hours.,GENERAL_QUERY
+Can you share your service policy with us?,GENERAL_QUERY
+We need general information about your products and services.,GENERAL_QUERY
+Please tell us how to register a service request.,GENERAL_QUERY
+Where can we find information about your company?,GENERAL_QUERY
+Could you provide details about your customer support process?,GENERAL_QUERY
+Please share the contact information for your support department.,GENERAL_QUERY
+We would like some information about your service process.,GENERAL_QUERY
+Can you guide us on how to get assistance from your team?,GENERAL_QUERY
+Our machine stopped working suddenly during operation. Please arrange technical support.,TECHNICAL_ISSUE
+The machine is not functioning properly and our team cannot continue work.,TECHNICAL_ISSUE
+The equipment has completely failed and production is currently stopped.,TECHNICAL_ISSUE
+Our device stopped responding while we were using it. Please send a technician.,TECHNICAL_ISSUE
+The machine has gone down and we need immediate assistance.,TECHNICAL_ISSUE
+The equipment is no longer operational. Kindly arrange a service visit.,TECHNICAL_ISSUE
+Our device has suddenly stopped functioning. Please investigate the issue.,TECHNICAL_ISSUE
+The machine failed during normal operation and cannot be restarted.,TECHNICAL_ISSUE
+We are unable to use the equipment because it has stopped working.,TECHNICAL_ISSUE
+The device is not operating as expected. We require technical assistance.,TECHNICAL_ISSUE
+The machine is not powering on even after checking the power connection.,TECHNICAL_ISSUE
+Our device will not start when we press the power button.,TECHNICAL_ISSUE
+The equipment does not turn on and the display remains blank.,TECHNICAL_ISSUE
+We are unable to start the machine this morning. Please provide support.,TECHNICAL_ISSUE
+The system does not boot up after being switched on.,TECHNICAL_ISSUE
+Our device suddenly lost power and will not turn back on.,TECHNICAL_ISSUE
+The machine is not starting despite multiple attempts.,TECHNICAL_ISSUE
+The equipment powers off immediately after startup.,TECHNICAL_ISSUE
+The device is not receiving power and cannot be operated.,TECHNICAL_ISSUE
+We checked the power supply but the machine still refuses to start.,TECHNICAL_ISSUE
+The machine is displaying an error message and cannot be used.,TECHNICAL_ISSUE
+Our device is showing a fault code during startup.,TECHNICAL_ISSUE
+An error keeps appearing on the system whenever we try to operate it.,TECHNICAL_ISSUE
+The equipment is showing an unexpected warning and has stopped operating.,TECHNICAL_ISSUE
+We are getting an error on the device and need technical assistance.,TECHNICAL_ISSUE
+The machine displays a fault notification and does not continue operation.,TECHNICAL_ISSUE
+A system error is preventing us from using the equipment.,TECHNICAL_ISSUE
+The device keeps showing an error code. Please check the problem.,TECHNICAL_ISSUE
+Our equipment has reported a fault and requires inspection.,TECHNICAL_ISSUE
+The machine is stuck on an error screen and cannot be operated.,TECHNICAL_ISSUE
+The machine is running very slowly and is affecting our work.,TECHNICAL_ISSUE
+Our equipment is behaving abnormally during operation.,TECHNICAL_ISSUE
+The device performance has suddenly dropped and needs inspection.,TECHNICAL_ISSUE
+The machine is not performing at its normal capacity.,TECHNICAL_ISSUE
+The equipment starts normally but stops after a few minutes.,TECHNICAL_ISSUE
+Our device is responding very slowly to commands.,TECHNICAL_ISSUE
+The machine is giving inconsistent results during operation.,TECHNICAL_ISSUE
+The equipment is working intermittently and requires technical attention.,TECHNICAL_ISSUE
+The device is behaving unexpectedly and we cannot determine the cause.,TECHNICAL_ISSUE
+The machine performance has become unstable since yesterday.,TECHNICAL_ISSUE
+The machine keeps shutting down unexpectedly.,TECHNICAL_ISSUE
+Our device restarts repeatedly while we are using it.,TECHNICAL_ISSUE
+The equipment turns off after running for a short period.,TECHNICAL_ISSUE
+The system has restarted several times without any user action.,TECHNICAL_ISSUE
+Our machine shuts down whenever we start an operation.,TECHNICAL_ISSUE
+The device is stuck in a continuous restart cycle.,TECHNICAL_ISSUE
+The equipment stopped after an unexpected shutdown and will not restart.,TECHNICAL_ISSUE
+The machine keeps powering off during production.,TECHNICAL_ISSUE
+Our system crashes whenever we try to perform the operation.,TECHNICAL_ISSUE
+The device suddenly switches off and becomes unavailable.,TECHNICAL_ISSUE
+The device is not connecting to the system as expected.,TECHNICAL_ISSUE
+Our equipment has lost connection and is showing offline status.,TECHNICAL_ISSUE
+The machine is unable to communicate with the control system.,TECHNICAL_ISSUE
+The device keeps disconnecting during operation.,TECHNICAL_ISSUE
+We cannot establish a connection with the equipment.,TECHNICAL_ISSUE
+The system is showing the device as offline even though it is powered on.,TECHNICAL_ISSUE
+Our machine is not communicating with the connected application.,TECHNICAL_ISSUE
+The equipment connection is unstable and keeps dropping.,TECHNICAL_ISSUE
+The device cannot connect to the network required for operation.,TECHNICAL_ISSUE
+We are facing a communication failure between the machine and system.,TECHNICAL_ISSUE
+The machine is making an unusual noise while running.,TECHNICAL_ISSUE
+Our equipment is vibrating excessively during operation.,TECHNICAL_ISSUE
+The device is overheating and needs to be checked.,TECHNICAL_ISSUE
+The machine is producing abnormal output during operation.,TECHNICAL_ISSUE
+The equipment is not completing the operation correctly.,TECHNICAL_ISSUE
+Our device stops whenever we increase the operating load.,TECHNICAL_ISSUE
+The machine is showing signs of malfunction during normal use.,TECHNICAL_ISSUE
+The equipment is producing an unusual sound and requires inspection.,TECHNICAL_ISSUE
+The device becomes extremely hot during operation.,TECHNICAL_ISSUE
+The machine is not completing its normal operating cycle.,TECHNICAL_ISSUE
+Please send a technician to inspect our malfunctioning machine.,TECHNICAL_ISSUE
+We require an engineer to check the equipment failure.,TECHNICAL_ISSUE
+Kindly arrange a service visit for our device.,TECHNICAL_ISSUE
+Please provide technical assistance for the machine issue.,TECHNICAL_ISSUE
+We need an engineer urgently because the equipment is not working.,TECHNICAL_ISSUE
+Please arrange onsite support to diagnose the problem.,TECHNICAL_ISSUE
+Our technical team needs assistance with the device failure.,TECHNICAL_ISSUE
+Kindly dispatch a technician to check the machine.,TECHNICAL_ISSUE
+We need immediate service support because the equipment has failed.,TECHNICAL_ISSUE
+Please arrange an urgent inspection of the malfunctioning equipment.,TECHNICAL_ISSUE
+Our production machine stopped unexpectedly this morning and the operators are unable to continue work. Please arrange support.,TECHNICAL_ISSUE
+The device was working normally yesterday but is not responding today. We need help from your technical team.,TECHNICAL_ISSUE
+We noticed that the equipment is repeatedly showing an error during operation. Kindly investigate and resolve the issue.,TECHNICAL_ISSUE
+The machine starts but stops after a few minutes of operation. Please send an engineer to diagnose the problem.,TECHNICAL_ISSUE
+Our equipment is currently offline and we cannot use it for our daily operations. Please provide technical support.,TECHNICAL_ISSUE
+The device is not powering on despite checking the electrical connection. Kindly arrange a technician.,TECHNICAL_ISSUE
+We are facing repeated failures with the machine during production. Please inspect the equipment urgently.,TECHNICAL_ISSUE
+The system has become unstable and is shutting down unexpectedly. We need assistance from your support team.,TECHNICAL_ISSUE
+Our machine is giving abnormal output and the issue is affecting production. Please arrange an inspection.,TECHNICAL_ISSUE
+The equipment is malfunctioning and our operators cannot complete their work. Kindly provide immediate technical assistance.,TECHNICAL_ISSUE
+Can someone from the technical team look into our machine? It stopped working without warning.,TECHNICAL_ISSUE
+We have a problem with the device. It is not starting at all.,TECHNICAL_ISSUE
+Could you please check why our equipment keeps shutting down?,TECHNICAL_ISSUE
+We are unable to operate the machine because it is showing an error.,TECHNICAL_ISSUE
+Please help us with this device issue. It has stopped responding.,TECHNICAL_ISSUE
+Something seems to be wrong with the equipment and it is not functioning correctly.,TECHNICAL_ISSUE
+Can you arrange a technician? Our machine is currently down.,TECHNICAL_ISSUE
+We need help with an equipment failure that happened during operation.,TECHNICAL_ISSUE
+Please look into the machine urgently because our work has been affected.,TECHNICAL_ISSUE
+Our device is no longer operational. Kindly arrange technical support at the earliest.,TECHNICAL_ISSUE
+Please send us a quotation for Device X.,SALES_QUERY
+Could you share the current price of Device X Pro?,SALES_QUERY
+We would like to know the cost of Machine M.,SALES_QUERY
+Please provide your latest quotation for the equipment.,SALES_QUERY
+Can you send us a commercial proposal for Device X?,SALES_QUERY
+What is the current selling price of your equipment?,SALES_QUERY
+Please share pricing details for the products we discussed.,SALES_QUERY
+We need a quotation before proceeding with the purchase.,SALES_QUERY
+Kindly send the price list for your available machines.,SALES_QUERY
+Please provide a quotation including the product price.,SALES_QUERY
+Can you let us know how much Device X Pro costs?,SALES_QUERY
+We are interested in purchasing your equipment and need pricing information.,SALES_QUERY
+Please share the commercial price for Machine M.,SALES_QUERY
+Could you provide an estimate for the required device?,SALES_QUERY
+We would appreciate a formal quotation for the requested products.,SALES_QUERY
+We are planning to purchase Device X. Please share the purchase details.,SALES_QUERY
+Our company is interested in buying Device X Pro.,SALES_QUERY
+We would like to place an order for Machine M. Please guide us.,SALES_QUERY
+Please let us know how we can purchase your equipment.,SALES_QUERY
+We are looking to buy several units of Device X.,SALES_QUERY
+Can you explain the process for purchasing your products?,SALES_QUERY
+We are interested in purchasing two machines for our office.,SALES_QUERY
+Please provide details required to place an order.,SALES_QUERY
+We would like to proceed with purchasing the equipment.,SALES_QUERY
+Our procurement team wants to purchase Device X Pro.,SALES_QUERY
+Can you help us with purchasing a new machine?,SALES_QUERY
+We are considering buying your equipment for our facility.,SALES_QUERY
+Please provide the information needed to place a purchase order.,SALES_QUERY
+We would like to discuss purchasing your products.,SALES_QUERY
+Please advise us on how to proceed with the equipment purchase.,SALES_QUERY
+Is Device X currently available for purchase?,SALES_QUERY
+Please confirm whether Device X Pro is in stock.,SALES_QUERY
+Do you currently have Machine M available?,SALES_QUERY
+Can you tell us when the equipment will be available?,SALES_QUERY
+We would like to know the availability of your machines.,SALES_QUERY
+Is the requested device available for immediate order?,SALES_QUERY
+Please let us know if Device X is currently in stock.,SALES_QUERY
+When can we expect availability of Device X Pro?,SALES_QUERY
+Do you have enough units available for a bulk order?,SALES_QUERY
+Please confirm the current stock status of the equipment.,SALES_QUERY
+Can you advise when Machine M will be available?,SALES_QUERY
+We need to check product availability before placing an order.,SALES_QUERY
+Is this model available for delivery this month?,SALES_QUERY
+Please confirm whether the required equipment is available.,SALES_QUERY
+Could you share the expected availability date for the product?,SALES_QUERY
+We need five units of Device X. Please provide a bulk quotation.,SALES_QUERY
+Our company is planning a large purchase of your equipment.,SALES_QUERY
+Please provide pricing for an order of ten devices.,SALES_QUERY
+Can you offer a quotation for multiple units of Device X Pro?,SALES_QUERY
+We are interested in purchasing equipment for several locations.,SALES_QUERY
+Please share your commercial offer for a bulk purchase.,SALES_QUERY
+We need pricing for twenty units of the equipment.,SALES_QUERY
+Can you provide bulk order pricing for Device X?,SALES_QUERY
+Our procurement department needs a quotation for multiple machines.,SALES_QUERY
+Please send us your best commercial offer for a large order.,SALES_QUERY
+We are planning a company-wide purchase and need pricing details.,SALES_QUERY
+Could you provide a discounted quotation for a bulk order?,SALES_QUERY
+Please quote for the required number of devices.,SALES_QUERY
+We need a commercial proposal for equipment across multiple sites.,SALES_QUERY
+Please share your best price for the requested quantity.,SALES_QUERY
+Please share the specifications of Device X Pro before we purchase it.,SALES_QUERY
+Can you provide product details and pricing for Machine M?,SALES_QUERY
+We would like more information about the available models.,SALES_QUERY
+Please send us the product catalogue and prices.,SALES_QUERY
+Could you share the specifications of Device X?,SALES_QUERY
+We need product information before making a purchase decision.,SALES_QUERY
+Please provide details about the features of your equipment.,SALES_QUERY
+Can you send the technical specifications along with the price?,SALES_QUERY
+We are evaluating your products and need more information.,SALES_QUERY
+Please share the available models and their prices.,SALES_QUERY
+Could you provide a brochure for Device X Pro?,SALES_QUERY
+We need more information about the equipment we are considering.,SALES_QUERY
+Please send product specifications and commercial details.,SALES_QUERY
+Can you explain the available product options before we order?,SALES_QUERY
+We would like to compare your available models before purchasing.,SALES_QUERY
+What is the expected delivery time for Device X?,SALES_QUERY
+Please let us know the delivery timeline for the equipment.,SALES_QUERY
+Can you confirm whether delivery is available to our location?,SALES_QUERY
+Please include delivery charges in the quotation.,SALES_QUERY
+What are the shipping terms for Device X Pro?,SALES_QUERY
+Can you provide the estimated delivery date before we place the order?,SALES_QUERY
+Please share your delivery and commercial terms.,SALES_QUERY
+We need to know the lead time for Machine M.,SALES_QUERY
+Can you confirm the expected dispatch time for the product?,SALES_QUERY
+Please provide delivery details along with the quotation.,SALES_QUERY
+How soon can the equipment be delivered after placing the order?,SALES_QUERY
+Please let us know the applicable shipping charges.,SALES_QUERY
+Can you provide the lead time and price for Device X?,SALES_QUERY
+We need delivery information before confirming our purchase.,SALES_QUERY
+Please include all applicable delivery costs in your commercial offer.,SALES_QUERY
+Is there any discount available if we purchase multiple units?,SALES_QUERY
+Can you offer a better price for a bulk purchase?,SALES_QUERY
+Do you have any current offers on Device X Pro?,SALES_QUERY
+Please let us know if there are any special commercial discounts.,SALES_QUERY
+Is there a promotional price available for the equipment?,SALES_QUERY
+Can you provide your best possible price for this order?,SALES_QUERY
+We would like to know whether you can offer a volume discount.,SALES_QUERY
+Are there any special offers available for new customers?,SALES_QUERY
+Please share your best quotation including any applicable discounts.,SALES_QUERY
+Can you provide a revised commercial offer with your best price?,SALES_QUERY
+We are interested in the product. Could you send us a quotation?,SALES_QUERY
+Please tell us the price and availability before we decide.,SALES_QUERY
+We are considering purchasing this equipment. Please share the details.,SALES_QUERY
+Could you send us a quote for the machine and confirm availability?,SALES_QUERY
+"Please provide pricing, availability, and delivery information for the product.",SALES_QUERY
+We have not received the invoice for our recent purchase.,BILLING_QUERY
+Please send us a copy of the invoice for our order.,BILLING_QUERY
+Our accounts team is still waiting for the invoice.,BILLING_QUERY
+Kindly share the invoice for the equipment supplied.,BILLING_QUERY
+We need the invoice for our recent transaction.,BILLING_QUERY
+The invoice has not reached our finance department.,BILLING_QUERY
+Please provide the billing document for our purchase.,BILLING_QUERY
+Could you resend the invoice for our order?,BILLING_QUERY
+We are unable to locate the invoice for this purchase.,BILLING_QUERY
+Please send the invoice to our accounts department.,BILLING_QUERY
+Our company has not received the bill yet.,BILLING_QUERY
+Can you provide the invoice copy for our records?,BILLING_QUERY
+We require the invoice for the equipment purchased last month.,BILLING_QUERY
+Please share the pending invoice at the earliest.,BILLING_QUERY
+The billing document for our order is still missing.,BILLING_QUERY
+The amount mentioned on our invoice appears to be incorrect.,BILLING_QUERY
+Please check the billing amount on the invoice.,BILLING_QUERY
+We believe there is an error in the invoice total.,BILLING_QUERY
+The invoice amount does not match our purchase order.,BILLING_QUERY
+Our invoice contains an incorrect charge. Please review it.,BILLING_QUERY
+Could you verify the amount shown on our latest invoice?,BILLING_QUERY
+The total on the bill seems higher than expected.,BILLING_QUERY
+Please correct the incorrect amount on our invoice.,BILLING_QUERY
+We noticed a discrepancy in the invoice amount.,BILLING_QUERY
+The billing total is different from the agreed amount.,BILLING_QUERY
+There appears to be an extra charge on our invoice.,BILLING_QUERY
+Please investigate the difference in the billed amount.,BILLING_QUERY
+Our finance team found an error in the invoice.,BILLING_QUERY
+The invoice value does not match the quotation.,BILLING_QUERY
+Kindly review the charges listed on our invoice.,BILLING_QUERY
+Please confirm whether our payment has been received.,BILLING_QUERY
+We completed the payment but the status is still pending.,BILLING_QUERY
+Can you confirm the payment status for our order?,BILLING_QUERY
+Our payment was made yesterday but has not been updated.,BILLING_QUERY
+Please verify that our payment has been credited.,BILLING_QUERY
+The payment status in our account is still showing pending.,BILLING_QUERY
+We have already paid the amount. Please confirm receipt.,BILLING_QUERY
+Could you check whether our recent payment was received?,BILLING_QUERY
+Our accounts team needs confirmation of the payment.,BILLING_QUERY
+Please update the payment status for our transaction.,BILLING_QUERY
+We made the payment but have not received confirmation.,BILLING_QUERY
+Can you confirm the amount received against our invoice?,BILLING_QUERY
+The payment has been completed but the account still shows an outstanding balance.,BILLING_QUERY
+Please check why our payment has not been reflected.,BILLING_QUERY
+We need confirmation that the payment was successfully processed.,BILLING_QUERY
+We were charged twice for the same order.,BILLING_QUERY
+There appears to be a duplicate charge on our account.,BILLING_QUERY
+Our account has been debited twice for one purchase.,BILLING_QUERY
+Please check the duplicate payment shown on our statement.,BILLING_QUERY
+We noticed two charges for the same invoice.,BILLING_QUERY
+The same transaction appears twice in our billing statement.,BILLING_QUERY
+Please investigate the additional charge on our account.,BILLING_QUERY
+We were billed for an amount that we did not expect.,BILLING_QUERY
+There is an unfamiliar charge on our invoice.,BILLING_QUERY
+Our statement shows an extra billing entry.,BILLING_QUERY
+Please explain the additional amount charged to us.,BILLING_QUERY
+We believe we have been billed twice for the equipment.,BILLING_QUERY
+Can you check why the same payment was processed twice?,BILLING_QUERY
+There is an unexpected charge on our latest bill.,BILLING_QUERY
+Please review the duplicate transaction on our account.,BILLING_QUERY
+Please send us the receipt for our payment.,BILLING_QUERY
+We need a payment receipt for our records.,BILLING_QUERY
+Could you provide the receipt for the transaction?,BILLING_QUERY
+Our accounts department requires the payment receipt.,BILLING_QUERY
+Please share proof of payment for our recent order.,BILLING_QUERY
+Can you send the receipt for the amount we paid?,BILLING_QUERY
+We need a copy of the payment confirmation.,BILLING_QUERY
+Please provide the transaction receipt for our records.,BILLING_QUERY
+Could you resend the payment receipt?,BILLING_QUERY
+Our finance team needs documentation of the payment.,BILLING_QUERY
+Please send confirmation of the payment transaction.,BILLING_QUERY
+We require a receipt for the completed payment.,BILLING_QUERY
+Can you provide the payment document for our accounts team?,BILLING_QUERY
+Please share the receipt associated with our invoice.,BILLING_QUERY
+We need confirmation and a receipt for the payment made.,BILLING_QUERY
+Please confirm the outstanding amount on our account.,BILLING_QUERY
+How much do we currently have pending on our account?,BILLING_QUERY
+Please share the current outstanding balance.,BILLING_QUERY
+Our accounts team needs clarification on the pending amount.,BILLING_QUERY
+Can you tell us why an outstanding balance is showing?,BILLING_QUERY
+Please provide details of the amount currently due.,BILLING_QUERY
+We would like to know the remaining balance on our account.,BILLING_QUERY
+Please clarify the pending charges shown on our account.,BILLING_QUERY
+Can you provide a statement of our outstanding payments?,BILLING_QUERY
+Our finance department needs the current account balance.,BILLING_QUERY
+Please explain the amount that is still due.,BILLING_QUERY
+We need clarification regarding the balance on our invoice.,BILLING_QUERY
+Can you confirm what amount remains payable?,BILLING_QUERY
+Please send us the details of our pending billing amount.,BILLING_QUERY
+We would like a breakdown of the outstanding charges.,BILLING_QUERY
+Our finance team noticed a difference between the invoice and the purchase order. Please check the billing details.,BILLING_QUERY
+"We completed the payment several days ago, but the invoice still shows an unpaid balance. Kindly investigate.",BILLING_QUERY
+Could you please send the missing invoice so that our accounts team can process the payment?,BILLING_QUERY
+We noticed that the same equipment has been billed twice. Please review and correct the charges.,BILLING_QUERY
+The amount charged to our account is higher than the agreed price. Please clarify the difference.,BILLING_QUERY
+Our payment has been completed but we have not received any confirmation or receipt.,BILLING_QUERY
+Please check our latest invoice because some of the charges do not appear to be correct.,BILLING_QUERY
+We need a copy of the invoice and payment receipt for our internal records.,BILLING_QUERY
+Our accounts department cannot find the invoice for the recent equipment purchase. Please resend it.,BILLING_QUERY
+The payment is showing as pending even though the amount was already transferred. Please check.,BILLING_QUERY
+We believe there is an additional charge on our bill that was not part of the original order.,BILLING_QUERY
+Please provide a detailed breakdown of the charges shown on our latest invoice.,BILLING_QUERY
+Can you confirm whether the amount we paid has been correctly applied to our account?,BILLING_QUERY
+Our finance team needs clarification about the outstanding amount displayed on the account.,BILLING_QUERY
+Please review the billing information and send us a corrected invoice if necessary.,BILLING_QUERY
+Please share your customer support contact details.,GENERAL_QUERY
+How can we contact your support team?,GENERAL_QUERY
+Please provide the contact number for your support department.,GENERAL_QUERY
+Could you share the email address for customer support?,GENERAL_QUERY
+How do we get in touch with your service team?,GENERAL_QUERY
+Please provide the contact details for your company.,GENERAL_QUERY
+Who should we contact for general assistance?,GENERAL_QUERY
+Can you share the appropriate support contact for our company?,GENERAL_QUERY
+Please let us know how to reach your customer service team.,GENERAL_QUERY
+We need the contact information for your support department.,GENERAL_QUERY
+Could you provide the email address of the relevant department?,GENERAL_QUERY
+How can I reach someone from your customer service team?,GENERAL_QUERY
+Please tell us where we can contact your company.,GENERAL_QUERY
+Can you provide the customer care contact details?,GENERAL_QUERY
+We would like to know how to contact your organization.,GENERAL_QUERY
+What are your customer support working hours?,GENERAL_QUERY
+Please let us know your office working hours.,GENERAL_QUERY
+When is your support team available?,GENERAL_QUERY
+What time does your customer service department operate?,GENERAL_QUERY
+Could you share your business hours?,GENERAL_QUERY
+Please tell us when your support team is available.,GENERAL_QUERY
+What are your service department timings?,GENERAL_QUERY
+Are your support services available on weekends?,GENERAL_QUERY
+Please confirm your working hours for customer support.,GENERAL_QUERY
+When can we contact your service team?,GENERAL_QUERY
+What time does your office open and close?,GENERAL_QUERY
+Can you provide your support team's operating hours?,GENERAL_QUERY
+Please share your working schedule for customer service.,GENERAL_QUERY
+Is your support department available outside normal office hours?,GENERAL_QUERY
+Could you tell us the hours during which assistance is available?,GENERAL_QUERY
+Please provide some information about your company.,GENERAL_QUERY
+We would like to know more about your organization.,GENERAL_QUERY
+Can you share general information about your company?,GENERAL_QUERY
+Please tell us about your company and the services you provide.,GENERAL_QUERY
+Where can we find information about your organization?,GENERAL_QUERY
+Could you provide an overview of your company?,GENERAL_QUERY
+We would like to learn more about your business.,GENERAL_QUERY
+Please share details about your organization.,GENERAL_QUERY
+Can you provide general information about your business operations?,GENERAL_QUERY
+We are interested in learning more about your company.,GENERAL_QUERY
+Please provide an introduction to your organization.,GENERAL_QUERY
+Could you tell us what services your company offers?,GENERAL_QUERY
+We need some general information about your company.,GENERAL_QUERY
+Please share your company profile with us.,GENERAL_QUERY
+Can you provide details about your organization and services?,GENERAL_QUERY
+How can we register a service request?,GENERAL_QUERY
+Please explain the process for requesting support.,GENERAL_QUERY
+What is the procedure for contacting your service team?,GENERAL_QUERY
+Could you explain how your support process works?,GENERAL_QUERY
+Please tell us how to raise a service request.,GENERAL_QUERY
+What steps should we follow to get assistance?,GENERAL_QUERY
+How do we request help from your service department?,GENERAL_QUERY
+Please explain the procedure for getting customer support.,GENERAL_QUERY
+Can you guide us through your service request process?,GENERAL_QUERY
+What is the process for getting assistance from your team?,GENERAL_QUERY
+Please provide instructions for contacting the service department.,GENERAL_QUERY
+How should we proceed if we need general assistance?,GENERAL_QUERY
+Can you explain how customers can request support?,GENERAL_QUERY
+Please provide information about your customer service process.,GENERAL_QUERY
+What is the correct procedure for requesting assistance?,GENERAL_QUERY
+Please share your customer service policy.,GENERAL_QUERY
+Can you provide information about your service policies?,GENERAL_QUERY
+We would like to understand your general support policy.,GENERAL_QUERY
+Please provide details about your service terms.,GENERAL_QUERY
+Can you explain your general customer support guidelines?,GENERAL_QUERY
+Where can we find your service policy?,GENERAL_QUERY
+Please share information about your support terms and conditions.,GENERAL_QUERY
+Could you provide details about your customer service procedures?,GENERAL_QUERY
+We need information about your general service guidelines.,GENERAL_QUERY
+Please explain the standard process followed by your support team.,GENERAL_QUERY
+Can you provide general information about your service policies?,GENERAL_QUERY
+We would like to review your customer support guidelines.,GENERAL_QUERY
+Please tell us where to find your service terms.,GENERAL_QUERY
+Could you share your general customer service information?,GENERAL_QUERY
+Please provide an overview of your support policies.,GENERAL_QUERY
+We would like some general information about your products.,GENERAL_QUERY
+Can you provide information about the services you offer?,GENERAL_QUERY
+Please tell us more about your available services.,GENERAL_QUERY
+We need general information about your products and services.,GENERAL_QUERY
+Could you explain what services are available to customers?,GENERAL_QUERY
+Please provide an overview of your products and services.,GENERAL_QUERY
+Can you share general details about your product range?,GENERAL_QUERY
+We would like to understand what services your company provides.,GENERAL_QUERY
+Please provide information about your available solutions.,GENERAL_QUERY
+Can you tell us more about the services provided by your company?,GENERAL_QUERY
+We are looking for general information about your offerings.,GENERAL_QUERY
+Please share an overview of the services available to us.,GENERAL_QUERY
+Could you provide general details about your product portfolio?,GENERAL_QUERY
+We would like to know more about the solutions you provide.,GENERAL_QUERY
+Please explain the types of services available from your company.,GENERAL_QUERY
+"Hi, could you tell me how to contact your support team?",GENERAL_QUERY
+I need some general information about your company.,GENERAL_QUERY
+Can someone explain how your customer support process works?,GENERAL_QUERY
+Could you please share your office timings?,GENERAL_QUERY
+Where can I find your customer service contact information?,GENERAL_QUERY
+We just need some information about your services. Could you help?,GENERAL_QUERY
+Can you guide us on how to get assistance from your team?,GENERAL_QUERY
+Please let us know who we should contact for general questions.,GENERAL_QUERY
+I would like to know more about your company and services.,GENERAL_QUERY
+Could you tell us when your support department is available?,GENERAL_QUERY
+Please explain how we can raise a general support request.,GENERAL_QUERY
+We need some information about your service process before proceeding.,GENERAL_QUERY
+Can you provide the right contact for general enquiries?,GENERAL_QUERY
+Please share some basic information about your organization.,GENERAL_QUERY
+Could you help us understand how your customer support works?,GENERAL_QUERY
+The Device X DX100 installed at our Gurgaon office will not power on even after checking the power supply,TECHNICAL_ISSUE
+Our machine suddenly shut down during operation and we cannot restart it,TECHNICAL_ISSUE
+The display on our equipment is blank and none of the control buttons are responding,TECHNICAL_ISSUE
+Device X is repeatedly showing error code E104 while starting up,TECHNICAL_ISSUE
+The machine is overheating after running for a few minutes and needs inspection,TECHNICAL_ISSUE
+Our equipment is producing a loud grinding noise during operation,TECHNICAL_ISSUE
+The device keeps restarting automatically and interrupts our daily operations,TECHNICAL_ISSUE
+We installed the machine yesterday but it fails to complete the startup process,TECHNICAL_ISSUE
+The equipment stopped working in the middle of production and is affecting our work,TECHNICAL_ISSUE
+We are unable to operate the machine because its control panel is frozen,TECHNICAL_ISSUE
+Device X is running much slower than usual and frequently becomes unresponsive,TECHNICAL_ISSUE
+The machine is leaking fluid near the bottom and requires a service inspection,TECHNICAL_ISSUE
+We have tried restarting the equipment several times but the same error keeps appearing,TECHNICAL_ISSUE
+The device loses power intermittently while it is running,TECHNICAL_ISSUE
+Our machine is vibrating excessively and making unusual sounds during operation,TECHNICAL_ISSUE
+The equipment is not responding to commands from the control panel,TECHNICAL_ISSUE
+"After a recent installation, the machine is unable to complete its normal operating cycle",TECHNICAL_ISSUE
+The device is displaying an error and preventing our team from completing production,TECHNICAL_ISSUE
+We need technical assistance because our machine shuts down whenever it becomes hot,TECHNICAL_ISSUE
+The equipment has stopped responding and our team cannot continue normal operations,TECHNICAL_ISSUE
+Our machine stopped working suddenly during operation. Please arrange technical support.,TECHNICAL_ISSUE
+The machine is not functioning properly and our team cannot continue work.,TECHNICAL_ISSUE
+The equipment has completely failed and production is currently stopped.,TECHNICAL_ISSUE
+Our device stopped responding while we were using it. Please send a technician.,TECHNICAL_ISSUE
+The machine has gone down and we need immediate assistance.,TECHNICAL_ISSUE
+The equipment is no longer operational. Kindly arrange a service visit.,TECHNICAL_ISSUE
+Our device has suddenly stopped functioning. Please investigate the issue.,TECHNICAL_ISSUE
+The machine failed during normal operation and cannot be restarted.,TECHNICAL_ISSUE
+We are unable to use the equipment because it has stopped working.,TECHNICAL_ISSUE
+The device is not operating as expected. We require technical assistance.,TECHNICAL_ISSUE
+The machine is not powering on even after checking the power connection.,TECHNICAL_ISSUE
+Our device will not start when we press the power button.,TECHNICAL_ISSUE
+The equipment does not turn on and the display remains blank.,TECHNICAL_ISSUE
+We are unable to start the machine this morning. Please provide support.,TECHNICAL_ISSUE
+The system does not boot up after being switched on.,TECHNICAL_ISSUE
+Our device suddenly lost power and will not turn back on.,TECHNICAL_ISSUE
+The machine is not starting despite multiple attempts.,TECHNICAL_ISSUE
+The equipment powers off immediately after startup.,TECHNICAL_ISSUE
+The device is not receiving power and cannot be operated.,TECHNICAL_ISSUE
+We checked the power supply but the machine still refuses to start.,TECHNICAL_ISSUE
+The machine is displaying an error message and cannot be used.,TECHNICAL_ISSUE
+Our device is showing a fault code during startup.,TECHNICAL_ISSUE
+An error keeps appearing on the system whenever we try to operate it.,TECHNICAL_ISSUE
+The equipment is showing an unexpected warning and has stopped operating.,TECHNICAL_ISSUE
+We are getting an error on the device and need technical assistance.,TECHNICAL_ISSUE
+The machine displays a fault notification and does not continue operation.,TECHNICAL_ISSUE
+A system error is preventing us from using the equipment.,TECHNICAL_ISSUE
+The device keeps showing an error code. Please check the problem.,TECHNICAL_ISSUE
+Our equipment has reported a fault and requires inspection.,TECHNICAL_ISSUE
+The machine is stuck on an error screen and cannot be operated.,TECHNICAL_ISSUE
+The machine is running very slowly and is affecting our work.,TECHNICAL_ISSUE
+Our equipment is behaving abnormally during operation.,TECHNICAL_ISSUE
+The device performance has suddenly dropped and needs inspection.,TECHNICAL_ISSUE
+The machine is not performing at its normal capacity.,TECHNICAL_ISSUE
+The equipment starts normally but stops after a few minutes.,TECHNICAL_ISSUE
+Our device is responding very slowly to commands.,TECHNICAL_ISSUE
+The machine is giving inconsistent results during operation.,TECHNICAL_ISSUE
+The equipment is working intermittently and requires technical attention.,TECHNICAL_ISSUE
+The device is behaving unexpectedly and we cannot determine the cause.,TECHNICAL_ISSUE
+The machine performance has become unstable since yesterday.,TECHNICAL_ISSUE
+The machine keeps shutting down unexpectedly.,TECHNICAL_ISSUE
+Our device restarts repeatedly while we are using it.,TECHNICAL_ISSUE
+The equipment turns off after running for a short period.,TECHNICAL_ISSUE
+The system has restarted several times without any user action.,TECHNICAL_ISSUE
+Our machine shuts down whenever we start an operation.,TECHNICAL_ISSUE
+The device is stuck in a continuous restart cycle.,TECHNICAL_ISSUE
+The equipment stopped after an unexpected shutdown and will not restart.,TECHNICAL_ISSUE
+The machine keeps powering off during production.,TECHNICAL_ISSUE
+Our system crashes whenever we try to perform the operation.,TECHNICAL_ISSUE
+The device suddenly switches off and becomes unavailable.,TECHNICAL_ISSUE
+The device is not connecting to the system as expected.,TECHNICAL_ISSUE
+Our equipment has lost connection and is showing offline status.,TECHNICAL_ISSUE
+The machine is unable to communicate with the control system.,TECHNICAL_ISSUE
+The device keeps disconnecting during operation.,TECHNICAL_ISSUE
+We cannot establish a connection with the equipment.,TECHNICAL_ISSUE
+The system is showing the device as offline even though it is powered on.,TECHNICAL_ISSUE
+Our machine is not communicating with the connected application.,TECHNICAL_ISSUE
+The equipment connection is unstable and keeps dropping.,TECHNICAL_ISSUE
+The device cannot connect to the network required for operation.,TECHNICAL_ISSUE
+We are facing a communication failure between the machine and system.,TECHNICAL_ISSUE
+The machine is making an unusual noise while running.,TECHNICAL_ISSUE
+Our equipment is vibrating excessively during operation.,TECHNICAL_ISSUE
+The device is overheating and needs to be checked.,TECHNICAL_ISSUE
+The machine is producing abnormal output during operation.,TECHNICAL_ISSUE
+The equipment is not completing the operation correctly.,TECHNICAL_ISSUE
+Our device stops whenever we increase the operating load.,TECHNICAL_ISSUE
+The machine is showing signs of malfunction during normal use.,TECHNICAL_ISSUE
+The equipment is producing an unusual sound and requires inspection.,TECHNICAL_ISSUE
+The device becomes extremely hot during operation.,TECHNICAL_ISSUE
+The machine is not completing its normal operating cycle.,TECHNICAL_ISSUE
+Please send a technician to inspect our malfunctioning machine.,TECHNICAL_ISSUE
+We require an engineer to check the equipment failure.,TECHNICAL_ISSUE
+Kindly arrange a service visit for our device.,TECHNICAL_ISSUE
+Please provide technical assistance for the machine issue.,TECHNICAL_ISSUE
+We need an engineer urgently because the equipment is not working.,TECHNICAL_ISSUE
+Please arrange onsite support to diagnose the problem.,TECHNICAL_ISSUE
+Our technical team needs assistance with the device failure.,TECHNICAL_ISSUE
+Kindly dispatch a technician to check the machine.,TECHNICAL_ISSUE
+We need immediate service support because the equipment has failed.,TECHNICAL_ISSUE
+Please arrange an urgent inspection of the malfunctioning equipment.,TECHNICAL_ISSUE
+Our production machine stopped unexpectedly this morning and the operators are unable to continue work. Please arrange support.,TECHNICAL_ISSUE
+The device was working normally yesterday but is not responding today. We need help from your technical team.,TECHNICAL_ISSUE
+We noticed that the equipment is repeatedly showing an error during operation. Kindly investigate and resolve the issue.,TECHNICAL_ISSUE
+The machine starts but stops after a few minutes of operation. Please send an engineer to diagnose the problem.,TECHNICAL_ISSUE
+Our equipment is currently offline and we cannot use it for our daily operations. Please provide technical support.,TECHNICAL_ISSUE
+The device is not powering on despite checking the electrical connection. Kindly arrange a technician.,TECHNICAL_ISSUE
+We are facing repeated failures with the machine during production. Please inspect the equipment urgently.,TECHNICAL_ISSUE
+The system has become unstable and is shutting down unexpectedly. We need assistance from your support team.,TECHNICAL_ISSUE
+Our machine is giving abnormal output and the issue is affecting production. Please arrange an inspection.,TECHNICAL_ISSUE
+The equipment is malfunctioning and our operators cannot complete their work. Kindly provide immediate technical assistance.,TECHNICAL_ISSUE
+Can someone from the technical team look into our machine? It stopped working without warning.,TECHNICAL_ISSUE
+We have a problem with the device. It is not starting at all.,TECHNICAL_ISSUE
+Could you please check why our equipment keeps shutting down?,TECHNICAL_ISSUE
+We are unable to operate the machine because it is showing an error.,TECHNICAL_ISSUE
+Please help us with this device issue. It has stopped responding.,TECHNICAL_ISSUE
+Something seems to be wrong with the equipment and it is not functioning correctly.,TECHNICAL_ISSUE
+Can you arrange a technician? Our machine is currently down.,TECHNICAL_ISSUE
+We need help with an equipment failure that happened during operation.,TECHNICAL_ISSUE
+Please look into the machine urgently because our work has been affected.,TECHNICAL_ISSUE
+Our device is no longer operational. Kindly arrange technical support at the earliest.,TECHNICAL_ISSUE

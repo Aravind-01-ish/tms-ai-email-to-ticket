@@ -1,0 +1,314 @@
+{
+  "name": "My workflow 2",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {},
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8249d4d4-495d-4200-a6e1-92b55a7c409b",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "example-id",
+          "name": "Company Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8002/process-email",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REPLACE_WITH_YOUR_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "message_id",
+              "value": "={{ $json.id }}"
+            },
+            {
+              "name": "thread_id",
+              "value": "={{ $json.threadId }}"
+            },
+            {
+              "name": "subject",
+              "value": "={{ $json.subject }}"
+            },
+            {
+              "name": "body",
+              "value": "={{ $json.text }}"
+            },
+            {
+              "name": "sender_email",
+              "value": "={{ $json.from.value[0].address }}"
+            },
+            {
+              "name": "sender_name",
+              "value": "={{ $json.from.value[0].name || \"\" }}"
+            },
+            {
+              "name": "received_at",
+              "value": "={{ $json.date || \"\" }}"
+            },
+            {
+              "name": "attachment_metadata",
+              "value": "={{ [] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        512,
+        0
+      ],
+      "id": "bd81ebdb-4a61-4bcf-80fb-fb5b9d529f63",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $('Gmail Trigger').item.json.id }}",
+        "simple": false,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "2a6c1498-51d3-4d8b-b9e8-59945e5820b3",
+      "name": "Get a message",
+      "webhookId": "df5de288-f43b-4936-b557-ab62f3ab812a",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "example-id",
+          "name": "Company Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "\nconst items = $input.all();\n\nreturn items.map((item) => {\n  const data = item.json || {};\n\n  const ai = data.ai || {};\n  const customer = data.customer_match || {};\n  const product = data.product_match || {};\n  const duplicate = data.duplicate_check || {};\n  const ticket = data.ticket || {};\n\n  return {\n    json: {\n      message_id: data.message_id || \"\",\n      action: data.action || \"\",\n\n      customer_matched: customer.matched ?? \"\",\n      customer_id: customer.customer_id || \"\",\n      customer_name: customer.name || \"\",\n\n      product_matched: product.matched ?? \"\",\n      product_id: product.product_id || \"\",\n      product_name: product.product_name || \"\",\n\n      issue_category: ai.issue_category || ai.category || \"\",\n      priority: ai.priority || \"\",\n      confidence_score: ai.confidence_score ?? \"\",\n\n      duplicate_status: duplicate.status || \"\",\n\n      ticket_id:\n        data.ticket_id || ticket.ticket_id || \"\",\n\n      ticket_status:\n        data.ticket_status || ticket.status || \"\",\n\n      review_reason:\n        data.review_reason || data.reason || \"\"\n    }\n  };\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        736,
+        0
+      ],
+      "id": "447cef20-b98c-4a62-a873-0f3c02cfed02",
+      "name": "Prepare CSV Row"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8002/save-csv-row",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REPLACE_WITH_YOUR_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1184,
+        0
+      ],
+      "id": "066e041f-1d9d-43f4-a2e4-df617ef4666c",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        960,
+        -160
+      ],
+      "id": "11a6b998-4d8b-4dc8-bcea-85142168f95d",
+      "name": "Convert to File1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -512
+      ],
+      "id": "40659d81-5ef8-4762-922f-771440867e9a",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8002/review-queue",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REVIEW TOKEN 2001"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        320,
+        -512
+      ],
+      "id": "905a8e89-f027-4ec3-9b19-f460ea327f5f",
+      "name": "HTTP Request2"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 5,
+        "filters": {
+          "q": "from:pushparaju823@gmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        496,
+        -240
+      ],
+      "id": "3333705f-9521-4b19-8dfd-b187b448c04e",
+      "name": "Get many messages",
+      "webhookId": "68b6872d-cf87-4a72-991b-490deae6ed85",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "example-id",
+          "name": "Company Gmail"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a message": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Prepare CSV Row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare CSV Row": {
+      "main": [
+        [
+          {
+            "node": "Convert to File1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        []
+      ]
+    },
+    "Convert to File1": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2093ac11-2f2d-4893-87dc-b91e8bd59ec8",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ef536f40a92dec8c0a2d173136b8dac100bfcd966183cad4b33851d82ed6519d"
+  },
+  "nodeGroups": [],
+  "id": "BpXDmMenYBbJ42NJ",
+  "tags": []
+}
